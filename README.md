@@ -35,10 +35,22 @@ This is the fixed-point determinism from the deterministic-embedding work
 - `src/fixedpoint.{h,c}` — portable Q24 core (exp2, sigmoid, MLP, hash).
 - `src/stats.{h,c}` — portable jitter statistics.
 - `src/qnx_main.c` — QNX layer (threads, timers, CSV + verdict).
-- `tests/` — host test harnesses (`gcc -Isrc tests/test_*.c src/*.c -lm`).
+- `tests/` — host test harnesses (exact commands under "Reproduce the host tests" below).
 - `scripts/build-qnx.sh` — `qcc -Vgcc_ntox86_64` cross-compile (needs SDP).
 
 ## Build (once the toolchain lands)
+
+QNX version: Neutrino 8.0 (SDP 8.0). Target: QEMU x86_64 (no hardware).
+Toolchain: `qcc -Vgcc_ntox86_64` via `scripts/build-qnx.sh`.
+
+### QNX evidence map
+
+- `src/qnx_main.c` — the QNX layer: `SCHED_FIFO` priority-50 periodic task,
+  `ClockCycles()` jitter measurement, `clock_nanosleep` absolute periods,
+  CSV output plus PASS/FAIL verdict.
+- Image creation and boot are not yet scripted; planned: `mkqnximage` +
+  `qemu-system-x86_64 -serial stdio`, unrun until the SDP lands. No
+  on-target numbers are claimed yet.
 
 ```sh
 source ~/qnx800/qnxsdp-env.sh

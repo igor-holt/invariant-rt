@@ -81,7 +81,6 @@ invariant-rt/
     test_stats.c       host harness: stats on synthetic cycle data
   scripts/
     build-qnx.sh       qcc -Vgcc_ntox86_64 cross-compile (needs ~/qnx800)
-    mkimage.sh         mkqnximage + QEMU boot (needs SDP + QEMU)
 ```
 
 The portable core (`fixedpoint.c`, `stats.c`) compiles with plain gcc on a
@@ -92,7 +91,9 @@ the SDP.
 
 1. Install SDP 8.0 per the Colab notebook (`qnx-sdp-8-colab-install.ipynb`).
 2. `source ~/qnx800/qnxsdp-env.sh && ./scripts/build-qnx.sh`
-3. `./scripts/mkimage.sh` → bootable QEMU x86_64 image, probe auto-runs at boot.
+3. Image creation is not yet scripted; planned: `mkqnximage` to build a
+   bootable QEMU x86_64 image with the probe auto-running at boot, unrun
+   until the SDP lands.
 4. `qemu-system-x86_64 ... -serial stdio` → CSV + summary on the console.
 5. Host script turns the CSV into the report + charts for the demo video.
 
